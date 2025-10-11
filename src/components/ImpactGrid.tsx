@@ -43,7 +43,7 @@ const ImpactGrid = () => {
               return (
                 <Card
                   key={impact.title}
-                  className="p-8 hover:shadow-elegant transition-all duration-500 group cursor-pointer animate-fade-in-up"
+                  className="card-primary p-8 group cursor-pointer animate-fade-in-up"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <div className="flex items-start gap-4">
@@ -57,7 +57,7 @@ const ImpactGrid = () => {
                       <p className="text-muted-foreground leading-relaxed mb-4">
                         {impact.description}
                       </p>
-                      <Button variant="ghost" className="p-0 h-auto text-primary hover:text-accent">
+                      <Button variant="ghost" className="btn-secondary-enhanced p-0 h-auto text-primary hover:text-accent">
                         Read More →
                       </Button>
                     </div>

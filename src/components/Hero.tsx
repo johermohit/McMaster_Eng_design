@@ -1,4 +1,5 @@
-import heroImage from "@/assets/hero-engineering.jpg";
+// Professional engineering/academic hero image from Picsum Photos
+const heroImage = "https://picsum.photos/id/180/1920/1080"; // Modern engineering/architecture theme
 import { ArrowDown } from "lucide-react";
 
 const Hero = () => {
@@ -38,7 +39,7 @@ const Hero = () => {
         </p>
         <button
           onClick={scrollToContent}
-          className="group inline-flex items-center gap-2 text-white hover:text-primary transition-colors animate-bounce"
+          className="btn-primary-enhanced group inline-flex items-center gap-2 animate-bounce hover:animate-none"
           aria-label="Scroll to content"
         >
           <span className="text-lg">Explore our work</span>

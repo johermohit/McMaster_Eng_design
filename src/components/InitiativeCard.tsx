@@ -10,7 +10,7 @@ interface InitiativeCardProps {
 
 const InitiativeCard = ({ title, description, image, highlights }: InitiativeCardProps) => {
   return (
-    <Card className="overflow-hidden hover:shadow-elegant transition-all duration-500 group animate-scale-in">
+    <Card className="card-primary overflow-hidden group animate-scale-in">
       <div className="relative h-64 overflow-hidden">
         <img
           src={image}
@@ -36,7 +36,7 @@ const InitiativeCard = ({ title, description, image, highlights }: InitiativeCar
             ))}
           </ul>
         )}
-        <Button variant="ghost" className="text-primary hover:text-accent p-0 h-auto">
+        <Button variant="ghost" className="btn-secondary-enhanced p-0 h-auto text-primary hover:text-accent">
           Learn More →
         </Button>
       </div>

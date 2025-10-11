@@ -2,102 +2,173 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Enhanced Design System v0.01 - Engineering Empathy Website
+   Based on comprehensive UX audit and modern design principles
+   All colors MUST be HSL for semantic consistency
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 15% 15%;
+    /* Enhanced Color Palette - WCAG AA Compliant */
+    
+    /* Primary Colors - Blue-Purple Brand Identity */
+    --color-primary-50: 243 75% 96%;   /* #f1f3ff */
+    --color-primary-100: 243 75% 91%;  /* #dfe4ff */
+    --color-primary-200: 243 75% 82%;  /* #c0ccff */
+    --color-primary-300: 243 75% 71%;  /* #9db4ff */
+    --color-primary-400: 243 75% 65%;  /* #7c9bff */
+    --color-primary-500: 243 75% 59%;  /* #2563eb - Current primary */
+    --color-primary-600: 243 85% 52%;  /* #1d4ed8 - Enhanced for buttons */
+    --color-primary-700: 243 85% 45%;  /* #1e40af */
+    --color-primary-800: 243 85% 38%;  /* #1e3a8a */
+    --color-primary-900: 243 85% 30%;  /* #172554 */
 
+    /* Accent Colors - Purple Academic Elegance */
+    --color-accent-50: 283 65% 96%;    /* #f8f4ff */
+    --color-accent-100: 283 65% 91%;   /* #ede8ff */
+    --color-accent-200: 283 65% 82%;   /* #d6ccff */
+    --color-accent-300: 283 65% 71%;   /* #b8a3ff */
+    --color-accent-400: 283 65% 65%;   /* #a78bfa - Current accent */
+    --color-accent-500: 283 75% 58%;   /* #9333ea */
+    --color-accent-600: 283 85% 52%;   /* #7c3aed */
+    --color-accent-700: 283 85% 45%;   /* #6d28d9 */
+
+    /* Neutral Colors - Warm Grays for Academic Warmth */
+    --color-gray-50: 220 20% 98%;      /* #fafbfc */
+    --color-gray-100: 220 18% 95%;     /* #f1f3f5 */
+    --color-gray-200: 220 16% 88%;     /* #e1e5e9 */
+    --color-gray-300: 220 14% 78%;     /* #c1c8cd */
+    --color-gray-400: 220 12% 65%;     /* #9ca3af */
+    --color-gray-500: 220 10% 52%;     /* #6b7280 */
+    --color-gray-600: 220 12% 42%;     /* #4b5563 */
+    --color-gray-700: 220 14% 32%;     /* #374151 */
+    --color-gray-800: 220 18% 24%;     /* #1f2937 */
+    --color-gray-900: 220 20% 18%;     /* #111827 */
+
+    /* Semantic Colors */
+    --color-success: 142 76% 36%;      /* #059669 */
+    --color-warning: 38 92% 50%;       /* #f59e0b */
+    --color-error: 0 84% 60%;          /* #ef4444 */
+    --color-info: 199 89% 48%;         /* #0ea5e9 */
+
+    /* Typography Scale */
+    --font-size-display-1: clamp(3rem, 8vw, 6rem);      /* 48-96px */
+    --font-size-display-2: clamp(2.25rem, 6vw, 4.5rem); /* 36-72px */
+    --font-size-display-3: clamp(1.875rem, 4vw, 3rem);  /* 30-48px */
+    --font-size-title-1: clamp(1.5rem, 3vw, 2.25rem);   /* 24-36px */
+    --font-size-title-2: clamp(1.25rem, 2.5vw, 1.875rem); /* 20-30px */
+    --font-size-title-3: clamp(1.125rem, 2vw, 1.5rem);    /* 18-24px */
+    --font-size-body-large: 1.25rem;  /* 20px */
+    --font-size-body: 1rem;           /* 16px */
+    --font-size-body-small: 0.875rem; /* 14px */
+    --font-size-body-tiny: 0.75rem;   /* 12px */
+
+    /* Line Heights for Readability */
+    --line-height-display: 1.1;
+    --line-height-title: 1.25;
+    --line-height-body: 1.6;
+    --line-height-body-tight: 1.4;
+
+    /* Font Weights */
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+    /* Spacing Scale - 8px base system */
+    --space-0: 0;
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.25rem;  /* 20px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-8: 2rem;     /* 32px */
+    --space-10: 2.5rem;  /* 40px */
+    --space-12: 3rem;    /* 48px */
+    --space-16: 4rem;    /* 64px */
+    --space-20: 5rem;    /* 80px */
+    --space-24: 6rem;    /* 96px */
+
+    /* Enhanced Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 8px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12), 0 16px 48px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16), 0 32px 96px rgba(0, 0, 0, 0.08);
+
+    /* Tailwind Compatibility Variables */
+    --background: 220 20% 98%;
+    --foreground: 220 20% 18%;
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 15%;
-
+    --card-foreground: 220 20% 18%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 15%;
-
-    --primary: 243 75% 59%;
+    --popover-foreground: 220 20% 18%;
+    --primary: 243 85% 52%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 243 75% 75%;
-
-    --secondary: 220 15% 95%;
-    --secondary-foreground: 220 15% 15%;
-
-    --muted: 220 15% 95%;
-    --muted-foreground: 220 10% 45%;
-
-    --accent: 283 65% 65%;
+    --secondary: 220 18% 95%;
+    --secondary-foreground: 220 20% 18%;
+    --muted: 220 18% 95%;
+    --muted-foreground: 220 10% 52%;
+    --accent: 283 75% 58%;
     --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
+    --border: 220 16% 88%;
+    --input: 220 16% 88%;
     --ring: 243 75% 59%;
+    --radius: 1rem;
 
-    --radius: 0.75rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 220 15% 25%;
-    --sidebar-primary: 243 75% 59%;
+    /* Sidebar Variables */
+    --sidebar-background: 220 20% 98%;
+    --sidebar-foreground: 220 14% 32%;
+    --sidebar-primary: 243 85% 52%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 95%;
-    --sidebar-accent-foreground: 220 15% 15%;
-    --sidebar-border: 220 15% 90%;
-    --sidebar-ring: 243 75% 59%;
+    --sidebar-accent: 220 18% 95%;
+    --sidebar-accent-foreground: 220 20% 18%;
+    --sidebar-border: 220 16% 88%;
+    --sidebar-ring: var(--color-primary-500);
 
-    --gradient-primary: linear-gradient(135deg, hsl(243 75% 59%), hsl(283 65% 65%));
-    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(243 75% 98%));
-    --shadow-elegant: 0 10px 40px -10px hsl(243 75% 59% / 0.2);
-    --shadow-glow: 0 0 60px hsl(243 75% 75% / 0.3);
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Enhanced Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--color-primary-600)), hsl(var(--color-accent-500)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--color-gray-50)), hsl(var(--color-primary-50)));
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
-    --background: 220 25% 8%;
-    --foreground: 220 15% 95%;
-
-    --card: 220 25% 10%;
-    --card-foreground: 220 15% 95%;
-
-    --popover: 220 25% 10%;
-    --popover-foreground: 220 15% 95%;
-
+    /* Dark Mode Adjustments */
+    --background: 220 20% 18%;
+    --foreground: 220 18% 95%;
+    --card: 220 18% 24%;
+    --card-foreground: 220 18% 95%;
+    --popover: 220 18% 24%;
+    --popover-foreground: 220 18% 95%;
     --primary: 243 75% 65%;
-    --primary-foreground: 220 25% 8%;
-    --primary-glow: 243 75% 75%;
-
-    --secondary: 220 20% 15%;
-    --secondary-foreground: 220 15% 95%;
-
-    --muted: 220 20% 15%;
-    --muted-foreground: 220 10% 60%;
-
-    --accent: 283 65% 70%;
-    --accent-foreground: 220 25% 8%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 220 15% 95%;
-
-    --border: 220 20% 18%;
-    --input: 220 20% 18%;
+    --primary-foreground: 220 20% 18%;
+    --secondary: 220 18% 24%;
+    --secondary-foreground: 220 18% 95%;
+    --muted: 220 18% 24%;
+    --muted-foreground: 220 12% 65%;
+    --accent: 283 65% 65%;
+    --accent-foreground: 220 20% 18%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 220 18% 95%;
+    --border: 220 14% 32%;
+    --input: 220 14% 32%;
     --ring: 243 75% 65%;
     
-    --sidebar-background: 220 25% 10%;
-    --sidebar-foreground: 220 15% 90%;
+    --sidebar-background: 220 20% 18%;
+    --sidebar-foreground: 220 14% 78%;
     --sidebar-primary: 243 75% 65%;
-    --sidebar-primary-foreground: 220 25% 8%;
-    --sidebar-accent: 220 20% 15%;
-    --sidebar-accent-foreground: 220 15% 90%;
-    --sidebar-border: 220 20% 18%;
+    --sidebar-primary-foreground: 220 20% 18%;
+    --sidebar-accent: 220 18% 24%;
+    --sidebar-accent-foreground: 220 18% 95%;
+    --sidebar-border: 220 14% 32%;
     --sidebar-ring: 243 75% 65%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(243 75% 65%), hsl(283 65% 70%));
-    --gradient-subtle: linear-gradient(180deg, hsl(220 25% 8%), hsl(243 75% 12%));
-    --shadow-elegant: 0 10px 40px -10px hsl(243 75% 65% / 0.3);
-    --shadow-glow: 0 0 60px hsl(243 75% 75% / 0.4);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--color-primary-400)), hsl(var(--color-accent-400)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--color-gray-900)), hsl(var(--color-gray-800)));
   }
 }
 
@@ -108,5 +179,109 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    line-height: var(--line-height-body);
+    font-weight: var(--font-weight-normal);
+  }
+
+  /* Typography Enhancement */
+  h1, .text-display-1 {
+    font-size: var(--font-size-display-1);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-display);
+    color: hsl(var(--foreground));
+  }
+
+  h2, .text-display-2 {
+    font-size: var(--font-size-display-2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-display);
+    color: hsl(var(--foreground));
+  }
+
+  h3, .text-title-1 {
+    font-size: var(--font-size-title-1);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-title);
+    color: hsl(var(--foreground));
+  }
+
+  h4, .text-title-2 {
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-title);
+    color: hsl(var(--color-gray-700));
+  }
+
+  p, .text-body {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    color: hsl(var(--color-gray-600));
+  }
+}
+
+@layer components {
+  /* Enhanced Card Styles */
+  .card-primary {
+    @apply bg-white border border-gray-200 rounded-2xl;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+  }
+
+  .card-primary:hover {
+    @apply border-gray-300;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-3xl border-0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Enhanced Button Styles */
+  .btn-primary-enhanced {
+    @apply px-6 py-3 font-medium text-white rounded-xl;
+    background: hsl(var(--color-primary-600));
+    box-shadow: 0 2px 8px hsl(var(--color-primary-600) / 0.24);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-primary-enhanced:hover {
+    background: hsl(var(--color-primary-700));
+    box-shadow: 0 4px 16px hsl(var(--color-primary-600) / 0.32);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary-enhanced {
+    @apply px-6 py-3 font-medium rounded-xl border-2;
+    background: transparent;
+    color: hsl(var(--color-primary-600));
+    border-color: hsl(var(--color-primary-600));
+    transition: var(--transition-smooth);
+  }
+
+  .btn-secondary-enhanced:hover {
+    background: hsl(var(--color-primary-50));
+    border-color: hsl(var(--color-primary-700));
+    color: hsl(var(--color-primary-700));
+  }
+
+  /* Navigation Enhancement */
+  .nav-primary {
+    @apply bg-white/95 backdrop-blur-sm border-b;
+    border-color: hsl(var(--color-gray-200));
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .nav-link {
+    @apply px-4 py-3 rounded-lg font-medium transition-colors;
+    color: hsl(220 14% 32%); /* gray-700 */
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: hsl(243 85% 52%); /* primary-600 */
+    background: hsl(243 75% 96%); /* primary-50 */
   }
 }

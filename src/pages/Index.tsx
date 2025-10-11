@@ -3,9 +3,11 @@ import Hero from "@/components/Hero";
 import SectionCard from "@/components/SectionCard";
 import ImpactGrid from "@/components/ImpactGrid";
 import InitiativeCard from "@/components/InitiativeCard";
-import teamImage from "@/assets/team-collaboration.jpg";
-import workshopImage from "@/assets/workshop.jpg";
-import communityImage from "@/assets/community.jpg";
+
+// High-quality placeholder images from Picsum Photos - Academic/Professional theme
+const teamImage = "https://picsum.photos/id/1027/800/600"; // Professional team meeting
+const workshopImage = "https://picsum.photos/id/1061/800/600"; // Workshop/classroom setting  
+const communityImage = "https://picsum.photos/id/1043/800/600"; // Community collaboration
 
 const Index = () => {
   return (
